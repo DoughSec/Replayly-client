@@ -1,4 +1,4 @@
-export const DEFAULT_API_BASE = 'http://localhost:5173/api'
+export const DEFAULT_API_BASE = 'https://replayly-server-production.up.railway.app/api'
 
 export const NAV_ITEMS = [
   { page: 'dashboard', label: 'Dashboard', caption: 'Pulse and telemetry', hash: '#/dashboard' },
