@@ -1,3 +1,5 @@
+import { DEFAULT_API_BASE } from './constants.js'
+
 const STORAGE_KEY = 'replayly-session'
 
 export function getSession() {
@@ -33,7 +35,7 @@ export async function apiDelete(path, token) {
 }
 
 async function request(path, options, token) {
-  const response = await fetch(path, {
+  const response = await fetch(resolveApiUrl(path), {
     ...options,
     headers: {
       'Content-Type': 'application/json',
@@ -65,4 +67,10 @@ function safeJson(text) {
   } catch {
     return { message: text }
   }
+}
+
+function resolveApiUrl(path) {
+  if (/^https?:\/\//i.test(path)) return path
+  if (path.startsWith('/')) return `${DEFAULT_API_BASE}${path.replace(/^\/api/, '')}`
+  return `${DEFAULT_API_BASE}/${path}`
 }

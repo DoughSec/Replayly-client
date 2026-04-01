@@ -392,7 +392,7 @@ function App() {
             return <button key={item.page} className={`nav-chip ${active ? 'is-active' : ''}`} type="button" disabled={disabled} onClick={() => navigate(item.hash)}><strong>{item.label}</strong><span>{item.caption}</span></button>
           })}
         </nav>
-        <section className="surface sidebar-foot"><p className="eyebrow">API link</p><strong>{DEFAULT_API_BASE}</strong><small>Vite proxies `/api` requests to the Spring service on port `8080`.</small></section>
+        <section className="surface sidebar-foot"><p className="eyebrow">API link</p><strong>{DEFAULT_API_BASE}</strong><small>Client requests are now sent directly to the Railway backend.</small></section>
       </aside>
       <main className="app-main">
         <header className="topbar">
